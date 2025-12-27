@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(180deg, #fdf6ec, #f5e8d6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, "San Francisco", Arial, sans-serif;
+}
+
+/* CONTENEDOR */
+.container {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  cursor: pointer;
+  animation: bounce 2.6s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* SOBRE */
+.envelope {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #e6d3b1, #dcc39a);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+  transition: opacity 0.6s ease;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 28px;
+}
+
+/* TEXTO SOBRE */
+.envelope-text {
+  font-size: 0.95rem;
+  color: #6b4f2a;
+  font-style: italic;
+  text-align: center;
+}
+
+/* TAPA */
+.envelope::before {
+  content: "";
+  position: absolute;
+  width: 0; height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-top: 120px solid #d6b98c;
+  top: 0; left: 0;
+  transform-origin: top;
+  transition: transform 1s ease;
+  z-index: 3;
+}
+
+/* CORAZÓN EN LA PUNTA */
+.envelope::after {
+  content: "🤍";
+  position: absolute;
+  top: 88px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.1rem;
+  z-index: 4;
+}
+
+/* CARTA */
+.letter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  width: 92%;
+  background: linear-gradient(180deg, #ffffff, #faf7f2);
+  border-radius: 22px;
+  padding: 26px 22px;
+  text-align: center;
+  opacity: 0;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.18);
+  transition: all 1s ease;
+  border: 1px solid #e7dbc7;
+  z-index: 4;
+}
+
+/* BORDE DECORATIVO */
+.letter::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 16px;
+  border: 1px dashed #d8c9ad;
+}
+
+/* EMOJI */
+.emoji {
+  font-size: 1.8rem;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.6s ease;
+  margin-bottom: 8px;
+}
+
+/* TEXTO */
+p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #3f2f1e;
+  margin-bottom: 12px;
+}
+
+.date {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #9b6b2f;
+  margin-top: 14px;
+}
+
+/* TAP */
+.tap {
+  position: absolute;
+  bottom: -42px;
+  width: 100%;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #9b8a6a;
+}
+
+/* ABIERTO */
+.container.open {
+  animation: none;
+}
+
+.container.open .envelope::before {
+  transform: rotateX(180deg);
+}
+
+.container.open .envelope {
+  opacity: 0;
+}
+
+.container.open .letter {
+  transform: translate(-50%, -50%);
+  opacity: 1;
+}
+
+.container.open .emoji {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.container.open .tap {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+  <div class="envelope">
+    <div class="envelope-text">
+      Mereces esto y mucho más…
+    </div>
+  </div>
+
+  <div class="letter">
+    <div class="emoji">🤍</div>
+
+    <p>
+      No sé si esto sea mucho o poco,<br>
+      pero pensé en un plan que nunca he hecho con alguien.
+    </p>
+
+    <p>
+      Me gustaría que fuera contigo.
+    </p>
+
+    <p class="date">
+      No hagas planes el 10 de enero.<br>
+      Será nuestra primera cita.
+    </p>
+  </div>
+
+  <div class="tap">Toca el sobre</div>
+</div>
+
+<script>
+const container = document.getElementById("container");
+const letter = document.querySelector(".letter");
+
+container.addEventListener("click", () => {
+  if (!container.classList.contains("open")) {
+    container.classList.add("open");
+  }
+});
+
+letter.addEventListener("click", (e) => {
+  e.stopPropagation(); // evita que vuelva a abrir
+  container.classList.remove("open");
+});
+</script>
+
+
+</body>
+</html>
+
